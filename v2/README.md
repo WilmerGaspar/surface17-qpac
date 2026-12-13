@@ -45,6 +45,19 @@ python pmp_qubit.py results/pmp_bloch.png
 python run_v2.py
 ```
 
+## Hardware test (in progress)
+`garnet_experiment.py` sends one round of Surface-17 to IQM Garnet, with 0, 2
+and 5 us of extra waiting before the final measurement. It compares the measured
+detection rate and logical error with what the time-aware model predicts. The
+first check ran on IQM's Garnet simulator (`results/garnet_fake.png`). That
+simulator applies no decay during waits, so only the real chip can test the
+time model.
+
+```bash
+python garnet_experiment.py --fake
+python garnet_experiment.py --real    # needs IQM_TOKEN
+```
+
 ## References
 - Pontryagin, Boltyanskii, Gamkrelidze, Mishchenko, *The Mathematical Theory of Optimal Processes*, Sec. 2.
 - Garon, Glaser, Sugny, "Time-optimal control of SU(2) quantum operations", Phys. Rev. A 88, 043422 (2013).

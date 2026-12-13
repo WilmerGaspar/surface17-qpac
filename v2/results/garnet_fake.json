@@ -1,0 +1,72 @@
+{
+ "mode": "fake",
+ "label": "IQM Garnet simulator",
+ "time": "2026-12-13T19:48Z",
+ "delays_ns": [
+  0.0,
+  2000.0,
+  5000.0
+ ],
+ "runs": [
+  {
+   "delay_ns": 0.0,
+   "shots": 4000,
+   "detection_rate": [
+    0.0368,
+    0.068,
+    0.081,
+    0.0572,
+    0.1078,
+    0.1592,
+    0.1422,
+    0.079
+   ],
+   "detection_rate_mean": 0.09140625,
+   "logical_error": 0.0225,
+   "logical_error_se": 0.002344874730129522,
+   "logical_error_undecoded": 0.1015,
+   "model_detection_rate_mean": 0.098329375,
+   "model_logical_error": 0.0267
+  },
+  {
+   "delay_ns": 2000.0,
+   "shots": 4000,
+   "detection_rate": [
+    0.039,
+    0.0638,
+    0.0775,
+    0.0555,
+    0.1122,
+    0.1515,
+    0.1465,
+    0.079
+   ],
+   "detection_rate_mean": 0.090625,
+   "logical_error": 0.02225,
+   "logical_error_se": 0.0023321094260347216,
+   "logical_error_undecoded": 0.1015,
+   "model_detection_rate_mean": 0.146521875,
+   "model_logical_error": 0.06877
+  },
+  {
+   "delay_ns": 5000.0,
+   "shots": 4000,
+   "detection_rate": [
+    0.0398,
+    0.0602,
+    0.0738,
+    0.0522,
+    0.1132,
+    0.143,
+    0.1458,
+    0.081
+   ],
+   "detection_rate_mean": 0.088625,
+   "logical_error": 0.018,
+   "logical_error_se": 0.002102141764962582,
+   "logical_error_undecoded": 0.097,
+   "model_detection_rate_mean": 0.20166499999999998,
+   "model_logical_error": 0.137165
+  }
+ ]
+}

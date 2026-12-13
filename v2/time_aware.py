@@ -167,11 +167,14 @@ def idle_channel(t, T1, T2):
     return px, py, pz
 
 
-def build_circuit(rounds, place, times=DEFAULT_TIMES, scale=None, time_blind=False):
+def build_circuit(rounds, place, times=DEFAULT_TIMES, scale=None, time_blind=False,
+                  final_delay=0.0):
     """Noisy Stim circuit on Garnet.
 
     scale: optional dict multiplying parameters, e.g. {"p2": 0.5, "T2": 2}.
     time_blind=True drops idle decay (what a decoder that ignores time assumes).
+    final_delay: extra waiting time (ns) for all code qubits just before the
+    final measurement, used by the hardware test of the time model.
     """
     s = dict(p1=1, p2=1, ro=1, T1=1, T2=1)
     if scale:
@@ -183,6 +186,12 @@ def build_circuit(rounds, place, times=DEFAULT_TIMES, scale=None, time_blind=Fal
         for name, qs in mom:
             if name in ("MR", "M"):
                 measured |= set(qs)
+        if final_delay > 0 and any(name == "M" for name, _ in mom) and not time_blind:
+            for q in code_qubits:
+                T1 = HW["t1"][place[q]] * s["T1"]
+                T2 = min(HW["t2"][place[q]] * s["T2"], 2 * T1)
+                out.append("PAULI_CHANNEL_1", [q], list(idle_channel(final_delay, T1, T2)))
+            out.append("TICK")
         for name, qs in mom:
             if name == "ANN":
                 out.append(qs)
