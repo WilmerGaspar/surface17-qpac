@@ -3,6 +3,8 @@
 **How good must the qubits be for error correction to pay off? A simulation sized for Q-PAC.**
 
 > **New in v2 ([`v2/`](v2/)): a time-aware model of a real chip.** Surface-17 is placed on the coupling map of IQM Garnet (20 qubits), where it fits natively. Every layer now has a duration and idle qubits decay with their own T1 and T2. With IQM's published Garnet model, the logical error is 2.99 % per round against 2.29 % for the best bare qubit: **1.31x from break-even**, crossing at about 1.43x better hardware. Idle decay causes about two thirds of the logical errors. The folder also checks Pontryagin's minimum-time principle on a qubit.
+>
+> **Tested on the real IQM Garnet (13 Dec 2026):** one Surface-17 round with 0, 2 and 5 us of extra waiting. The model predicted logical errors of 2.7 / 6.9 / 13.7 %; the chip gave **2.2 / 6.7 / 11.6 %** (2000 shots each). See [`v2/README.md`](v2/README.md).
 
 Q-PAC, the open-architecture quantum computer that Elevate Quantum launched in Denver in March 2026, runs a 17-qubit QuantWare Contralto-A processor. Seventeen is exactly the size of **Surface-17**, the smallest rotated surface code: 9 data qubits and 8 measure qubits (Versluis et al., 2017).
 

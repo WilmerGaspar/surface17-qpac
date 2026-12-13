@@ -45,13 +45,28 @@ python pmp_qubit.py results/pmp_bloch.png
 python run_v2.py
 ```
 
-## Hardware test (in progress)
-`garnet_experiment.py` sends one round of Surface-17 to IQM Garnet, with 0, 2
-and 5 us of extra waiting before the final measurement. It compares the measured
-detection rate and logical error with what the time-aware model predicts. The
-first check ran on IQM's Garnet simulator (`results/garnet_fake.png`). That
-simulator applies no decay during waits, so only the real chip can test the
-time model.
+## Hardware test on the real IQM Garnet (13 December 2026)
+`garnet_experiment.py` sent one round of Surface-17 to the real IQM Garnet
+(the 17 qubits of `surface17_on_garnet.png`, all 24 couplers available), with
+0, 2 and 5 us of extra waiting before the final measurement, 2000 shots each.
+The model's predictions were computed before the data came back.
+
+| Extra wait | Logical error, model | Logical error, real Garnet | Detection rate, model | Detection rate, real Garnet |
+|---|---|---|---|---|
+| 0 us | 2.7 % | **2.2 % +/- 0.3 %** | 9.8 % | 8.2 % |
+| 2 us | 6.9 % | **6.7 % +/- 0.6 %** | 14.7 % | 11.0 % |
+| 5 us | 13.7 % | **11.6 % +/- 0.7 %** | 20.2 % | 13.4 % |
+
+The time-aware model predicts how the logical error grows with waiting time
+(within 1 standard error at 2 us, about 15 % high at 5 us). The chip did
+slightly better than the model, which fits T1 values longer than the example
+values in IQM's published model. IQM's own Garnet simulator shows no growth
+at all with waiting (`results/garnet_fake.png`), so the time dependence is
+something the simulator misses and this model captures.
+
+![Real Garnet vs model](results/garnet_real.png)
+
+Raw numbers: `results/garnet_real.json` (IQM job `01a271c9-2936-7343-b72e-4907523920a5`).
 
 ```bash
 python garnet_experiment.py --fake
