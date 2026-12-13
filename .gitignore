@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+LOGICA.md
+LOGICA_v2.md

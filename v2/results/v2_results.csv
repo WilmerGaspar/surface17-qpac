@@ -1,0 +1,25 @@
+group,scenario,logical_per_round,physical_per_round,round_ns,shots,logical_errors
+placement,placement 0,0.02988,,,50000,4220
+placement,placement 1,0.03346,,,50000,4691
+placement,placement 2,0.03342,,,50000,4686
+placement,placement 3,0.03095,,,50000,4361
+time,Today's Garnet model (baseline),0.02988,,,50000,4220
+time,No idle decay at all,0.01097,,,100000,3219
+time,No decay during gates,0.01929,,,100000,5567
+time,No decay during measurement,0.02090,,,50000,3006
+time,CZ 2x faster (40 -> 20 ns),0.02552,,,50000,3636
+time,PRX 2x faster (20 -> 10 ns),0.02816,,,50000,3991
+time,Measurement 2x faster (500 -> 250 ns),0.02477,,,50000,3535
+time,T2 doubled (echo pulses),0.02458,,,50000,3509
+time,Gate errors halved,0.02356,,,50000,3370
+time,Readout error halved,0.02383,,,50000,3407
+decoder,Decoder blind to time,0.02986,,,50000,4217
+breakeven,everything 1x better,0.02988,0.02286,760,50000,4220
+breakeven,everything 1.25x better,0.02129,0.01840,760,50000,3060
+breakeven,everything 1.5x better,0.01466,0.01539,760,100000,4271
+breakeven,everything 1.75x better,0.01134,0.01323,760,100000,3326
+breakeven,everything 2x better,0.00887,0.01160,760,150000,3922
+breakeven,everything 3x better,0.00425,0.00777,760,250000,3162
+breakeven,everything 4x better,0.00241,0.00584,760,400000,2876
+breakeven,everything 6x better,0.00113,0.00390,760,400000,1350
+breakeven,everything 8x better,0.00062,0.00293,760,400000,743

@@ -1,0 +1,6 @@
+iqm-client[qiskit]
+stim
+pymatching
+networkx
+matplotlib
+numpy

@@ -1,0 +1,6 @@
+stim>=1.15
+pymatching>=2.2
+numpy
+matplotlib
+# Optional (Linux or WSL): NVIDIA CUDA-Q QEC lookup-table decoders
+# cudaq-qec
