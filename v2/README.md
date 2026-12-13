@@ -67,6 +67,9 @@ something the simulator misses and this model captures.
 ![Real Garnet vs model](results/garnet_real.png)
 
 Raw numbers: `results/garnet_real.json` (IQM job `01a271c9-2936-7343-b72e-4907523920a5`).
+IQM's own export of the job, downloaded from the Resonance dashboard, is in
+`results/iqm_raw_job_01a271c9.json`; `python verify_raw.py` recomputes every
+number in the table from it.
 
 ```bash
 python garnet_experiment.py --fake
