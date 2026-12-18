@@ -82,3 +82,6 @@ python garnet_experiment.py --real    # needs IQM_TOKEN
 - Reichardt et al., "Demonstration of quantum computation and error correction with a tesseract code", arXiv:2409.04628.
 - Gidney, "Stim: a fast stabilizer circuit simulator", Quantum 5, 497 (2021).
 - Higgott, Gidney, "Sparse Blossom: correcting a million errors per core second with minimum-weight matching" (PyMatching v2), arXiv:2303.15933.
+
+## License
+Licensed under the [Apache License, Version 2.0](../LICENSE).

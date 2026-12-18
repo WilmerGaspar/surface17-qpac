@@ -100,3 +100,11 @@ Q-PAC, la computadora cuántica de Elevate Quantum en Denver, tiene 17 qubits. E
 - Con el decodificador más simple, ese límite baja a **0,11 %**. **El decodificador importa tanto como el hardware.**
 - Un código más grande (49 qubits) solo ayuda si el error es menor de aproximadamente **1,2 %**.
 
+
+---
+
+## License / Licencia
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
+
+Este código está bajo la licencia Apache 2.0: cualquiera puede usarlo, modificarlo y compartirlo, también con fines comerciales, siempre que mantenga el aviso de licencia y cite la fuente.
