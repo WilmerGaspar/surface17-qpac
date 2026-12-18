@@ -1,0 +1,206 @@
+{
+ "calibration_source": "IQM Garnet example noise model, iqm-client 37.1.1 (IQMFakeGarnet); not a live calibration",
+ "shots_per_simulation": 400000,
+ "placements": [
+  {
+   "placement": 0,
+   "model": "uniform PhysicalNoise (chip average)",
+   "rounds": 3,
+   "logical_error": 0.0677725,
+   "se": 0.00039742731487578327,
+   "per_round": 0.023696103306669325,
+   "per_round_se": 0.0001324757716252611
+  },
+  {
+   "placement": 0,
+   "model": "CalibratedPhysicalNoise (per qubit)",
+   "rounds": 3,
+   "logical_error": 0.064425,
+   "se": 0.0003881830089500312,
+   "per_round": 0.02246964366121129,
+   "per_round_se": 0.00012939433631667708
+  },
+  {
+   "placement": 0,
+   "model": "CalibratedPhysicalNoise + decay during gates",
+   "rounds": 3,
+   "logical_error": 0.087065,
+   "se": 0.0004457709214804169,
+   "per_round": 0.03089085301936928,
+   "per_round_se": 0.00014859030716013897
+  },
+  {
+   "placement": 1,
+   "model": "uniform PhysicalNoise (chip average)",
+   "rounds": 3,
+   "logical_error": 0.0677725,
+   "se": 0.00039742731487578327,
+   "per_round": 0.023696103306669325,
+   "per_round_se": 0.0001324757716252611
+  },
+  {
+   "placement": 1,
+   "model": "CalibratedPhysicalNoise (per qubit)",
+   "rounds": 3,
+   "logical_error": 0.071155,
+   "se": 0.00040648482743824523,
+   "per_round": 0.02494183537750322,
+   "per_round_se": 0.00013549494247941507
+  },
+  {
+   "placement": 1,
+   "model": "CalibratedPhysicalNoise + decay during gates",
+   "rounds": 3,
+   "logical_error": 0.0925,
+   "se": 0.0004581041093463362,
+   "per_round": 0.03295806828620129,
+   "per_round_se": 0.00015270136978211206
+  },
+  {
+   "placement": 2,
+   "model": "uniform PhysicalNoise (chip average)",
+   "rounds": 3,
+   "logical_error": 0.0677725,
+   "se": 0.00039742731487578327,
+   "per_round": 0.023696103306669325,
+   "per_round_se": 0.0001324757716252611
+  },
+  {
+   "placement": 2,
+   "model": "CalibratedPhysicalNoise (per qubit)",
+   "rounds": 3,
+   "logical_error": 0.06976,
+   "se": 0.00040278264113538954,
+   "per_round": 0.024427283610184036,
+   "per_round_se": 0.00013426088037846317
+  },
+  {
+   "placement": 2,
+   "model": "CalibratedPhysicalNoise + decay during gates",
+   "rounds": 3,
+   "logical_error": 0.0929375,
+   "se": 0.0004590754869674213,
+   "per_round": 0.033125269933078294,
+   "per_round_se": 0.00015302516232247376
+  },
+  {
+   "placement": 3,
+   "model": "uniform PhysicalNoise (chip average)",
+   "rounds": 3,
+   "logical_error": 0.0677725,
+   "se": 0.00039742731487578327,
+   "per_round": 0.023696103306669325,
+   "per_round_se": 0.0001324757716252611
+  },
+  {
+   "placement": 3,
+   "model": "CalibratedPhysicalNoise (per qubit)",
+   "rounds": 3,
+   "logical_error": 0.065575,
+   "se": 0.0003913914899911596,
+   "per_round": 0.022890270736613483,
+   "per_round_se": 0.0001304638299970532
+  },
+  {
+   "placement": 3,
+   "model": "CalibratedPhysicalNoise + decay during gates",
+   "rounds": 3,
+   "logical_error": 0.0879275,
+   "se": 0.0004477618081741396,
+   "per_round": 0.031217691115849877,
+   "per_round_se": 0.00014925393605804655
+  }
+ ],
+ "hardware": [
+  {
+   "wait_us": 0.0,
+   "model": "uniform PhysicalNoise (chip average)",
+   "predicted": 0.022765,
+   "predicted_se": 0.000235832328016114,
+   "hardware_decoded_with_model": 0.0225,
+   "hardware_se": 0.0033161536454151216,
+   "hardware_undecoded": 0.1075,
+   "shots_hardware": 2000
+  },
+  {
+   "wait_us": 0.0,
+   "model": "CalibratedPhysicalNoise (per qubit)",
+   "predicted": 0.02167,
+   "predicted_se": 0.00023021952078396826,
+   "hardware_decoded_with_model": 0.0225,
+   "hardware_se": 0.0033161536454151216,
+   "hardware_undecoded": 0.1075,
+   "shots_hardware": 2000
+  },
+  {
+   "wait_us": 0.0,
+   "model": "CalibratedPhysicalNoise + decay during gates",
+   "predicted": 0.0273425,
+   "predicted_se": 0.0002578511571321234,
+   "hardware_decoded_with_model": 0.0225,
+   "hardware_se": 0.0033161536454151216,
+   "hardware_undecoded": 0.1075,
+   "shots_hardware": 2000
+  },
+  {
+   "wait_us": 2.0,
+   "model": "uniform PhysicalNoise (chip average)",
+   "predicted": 0.0527125,
+   "predicted_se": 0.0003533195874267021,
+   "hardware_decoded_with_model": 0.066,
+   "hardware_se": 0.005551756478809206,
+   "hardware_undecoded": 0.1895,
+   "shots_hardware": 2000
+  },
+  {
+   "wait_us": 2.0,
+   "model": "CalibratedPhysicalNoise (per qubit)",
+   "predicted": 0.06001,
+   "predicted_se": 0.00037552895993518264,
+   "hardware_decoded_with_model": 0.066,
+   "hardware_se": 0.005551756478809206,
+   "hardware_undecoded": 0.1895,
+   "shots_hardware": 2000
+  },
+  {
+   "wait_us": 2.0,
+   "model": "CalibratedPhysicalNoise + decay during gates",
+   "predicted": 0.0687475,
+   "predicted_se": 0.00040006649835917904,
+   "hardware_decoded_with_model": 0.0655,
+   "hardware_se": 0.005532167296819575,
+   "hardware_undecoded": 0.1895,
+   "shots_hardware": 2000
+  },
+  {
+   "wait_us": 5.0,
+   "model": "uniform PhysicalNoise (chip average)",
+   "predicted": 0.1084675,
+   "predicted_se": 0.000491686641682866,
+   "hardware_decoded_with_model": 0.113,
+   "hardware_se": 0.0070792301841372555,
+   "hardware_undecoded": 0.256,
+   "shots_hardware": 2000
+  },
+  {
+   "wait_us": 5.0,
+   "model": "CalibratedPhysicalNoise (per qubit)",
+   "predicted": 0.12773,
+   "predicted_se": 0.0005277666319027758,
+   "hardware_decoded_with_model": 0.113,
+   "hardware_se": 0.0070792301841372555,
+   "hardware_undecoded": 0.256,
+   "shots_hardware": 2000
+  },
+  {
+   "wait_us": 5.0,
+   "model": "CalibratedPhysicalNoise + decay during gates",
+   "predicted": 0.136745,
+   "predicted_se": 0.0005432444315752349,
+   "hardware_decoded_with_model": 0.113,
+   "hardware_se": 0.0070792301841372555,
+   "hardware_undecoded": 0.256,
+   "shots_hardware": 2000
+  }
+ ]
+}
