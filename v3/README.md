@@ -1,5 +1,9 @@
 # v3: radiation error bursts, materials and space
 
+> **This project now lives in its own repository: [qec-radiation-space](https://github.com/WilmerGaspar/qec-radiation-space).** New work continues there. This folder stays as the original version.
+>
+> **Este proyecto ahora tiene su propio repositorio: [qec-radiation-space](https://github.com/WilmerGaspar/qec-radiation-space).** El trabajo nuevo sigue allí. Esta carpeta queda como la versión original.
+
 **Question:** a particle hit (cosmic ray or radioactivity) can wipe out a superconducting chip for milliseconds. What does that do to Surface-17 on IQM Garnet? How much do materials choices help? What happens if the radiation is 10, 100 or 1000 times stronger, as it could be in space?
 
 This builds on [`../v2`](../v2) (time-aware model of Garnet) and [`../deltakit_proto`](../deltakit_proto) (per-qubit calibrated noise for Deltakit). It reuses the same native circuit and the same `CalibratedPhysicalNoise` model.
