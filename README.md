@@ -6,6 +6,8 @@
 >
 > **Tested on the real IQM Garnet (13 Dec 2026):** one Surface-17 round with 0, 2 and 5 us of extra waiting. The model predicted logical errors of 2.7 / 6.9 / 13.7 %; the chip gave **2.2 / 6.7 / 11.6 %** (2000 shots each). See [`v2/README.md`](v2/README.md).
 >
+> **New in v3 ([`v3/`](v3/)): radiation bursts, materials and space.** Using burst rates and durations measured by Google (Nature Physics 2022, Nature 2025) on top of Garnet's per-qubit calibration: without gap engineering, Surface-17 would be degraded 0.74 % of the time on the ground and 55 % of the time with 100 times more particle hits. Gap-engineered materials bring this down by a factor of about 20,000. The space levels are what-if scenarios, not measurements.
+>
 > **New: per-qubit calibrated noise for Deltakit ([`deltakit_proto/`](deltakit_proto/)).** Riverlane's open-source Deltakit uses one noise value for the whole chip. `CalibratedPhysicalNoise` takes T1, T2, gate and readout errors per qubit and per coupler from a calibration file, and reduces exactly to Deltakit's model when the chip is uniform (tested). On Garnet it tells the 4 Surface-17 placements apart, which the uniform model cannot, and it is compared against the real hardware run.
 
 Q-PAC, the open-architecture quantum computer that Elevate Quantum launched in Denver in March 2026, runs a 17-qubit QuantWare Contralto-A processor. Seventeen is exactly the size of **Surface-17**, the smallest rotated surface code: 9 data qubits and 8 measure qubits (Versluis et al., 2017).

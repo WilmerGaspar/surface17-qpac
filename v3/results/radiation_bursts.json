@@ -1,0 +1,236 @@
+{
+ "assumptions": {
+  "calibration": "IQM Garnet example noise model, iqm-client 37.1.1 (IQMFakeGarnet); not a live calibration",
+  "placement": 0,
+  "round_time_s": 7.6e-07,
+  "peak_t1_qp_s": 1e-06,
+  "degraded_factor": 2.0,
+  "scenarios": {
+   "no gap engineering (Sycamore 2022)": {
+    "rate_per_s": 0.1,
+    "tau_s": 0.025,
+    "source": "McEwen et al., Nature Physics 18, 107-111 (2022), arXiv:2104.05219"
+   },
+   "gap engineered (Willow 2025)": {
+    "rate_per_s": 0.0002777777777777778,
+    "tau_s": 0.0004,
+    "source": "Google Quantum AI, Nature 638, 920-926 (2025), arXiv:2408.13687"
+   }
+  },
+  "space": "rate multipliers are what-if scenarios, not measurements"
+ },
+ "burst_curve": {
+  "rounds": 3,
+  "shots": 200000,
+  "rows": [
+   {
+    "gamma_per_s": 0.0,
+    "t1_qp_us": null,
+    "per_round": 0.03056352434012205,
+    "per_round_se": 0.00023731724749120688
+   },
+   {
+    "gamma_per_s": 1000.0,
+    "t1_qp_us": 1000.0,
+    "per_round": 0.03112764675426921,
+    "per_round_se": 0.0002397401416490628
+   },
+   {
+    "gamma_per_s": 1705.3286313859887,
+    "t1_qp_us": 586.3972383946078,
+    "per_round": 0.03179384554247422,
+    "per_round_se": 0.00024258315821433282
+   },
+   {
+    "gamma_per_s": 2908.145741024809,
+    "t1_qp_us": 343.8617211968226,
+    "per_round": 0.032105768782438426,
+    "per_round_se": 0.00024390770495044548
+   },
+   {
+    "gamma_per_s": 4959.34419641283,
+    "t1_qp_us": 201.63956369943338,
+    "per_round": 0.03286830651717104,
+    "per_round_se": 0.00024712866435823807
+   },
+   {
+    "gamma_per_s": 8457.311651040736,
+    "t1_qp_us": 118.24088330444137,
+    "per_round": 0.03507844233742902,
+    "per_round_se": 0.0002563362717182844
+   },
+   {
+    "gamma_per_s": 14422.495703074075,
+    "t1_qp_us": 69.33612743506352,
+    "per_round": 0.03766623943859021,
+    "per_round_se": 0.0002669009833440964
+   },
+   {
+    "gamma_per_s": 24595.094858493616,
+    "t1_qp_us": 40.65851364889785,
+    "per_round": 0.04344372225556603,
+    "per_round_se": 0.0002898040200712397
+   },
+   {
+    "gamma_per_s": 41942.71945384357,
+    "t1_qp_us": 23.84204012094312,
+    "per_round": 0.05427085828765971,
+    "per_round_se": 0.0003309752649648713
+   },
+   {
+    "gamma_per_s": 71526.12036282939,
+    "t1_qp_us": 13.98090648461452,
+    "per_round": 0.07180493359096701,
+    "per_round_se": 0.00039541494470505373
+   },
+   {
+    "gamma_per_s": 121975.5409466936,
+    "t1_qp_us": 8.198364952831202,
+    "per_round": 0.10257117949757366,
+    "per_round_se": 0.0005100929090702793
+   },
+   {
+    "gamma_per_s": 208008.38230519017,
+    "t1_qp_us": 4.807498567691367,
+    "per_round": 0.1556414635951589,
+    "per_round_se": 0.0007425845381807106
+   },
+   {
+    "gamma_per_s": 354722.6499133242,
+    "t1_qp_us": 2.8191038836802442,
+    "per_round": 0.2347018900097217,
+    "per_round_se": 0.0013088957609273897
+   },
+   {
+    "gamma_per_s": 604918.6910983004,
+    "t1_qp_us": 1.6531147321376092,
+    "per_round": 0.33621336988680595,
+    "per_round_se": 0.0034709504138774883
+   },
+   {
+    "gamma_per_s": 1031585.1635904682,
+    "t1_qp_us": 0.969381913674936,
+    "per_round": 0.42177067271288804,
+    "per_round_se": 0.015224091440963365
+   },
+   {
+    "gamma_per_s": 1759191.7151838243,
+    "t1_qp_us": 0.5684428771286627,
+    "per_round": 0.5,
+    "per_round_se": NaN
+   },
+   {
+    "gamma_per_s": 3000000.000000001,
+    "t1_qp_us": 0.3333333333333332,
+    "per_round": 0.4515473945828331,
+    "per_round_se": 0.03968618115025756
+   }
+  ]
+ },
+ "scenarios": [
+  {
+   "scenario": "no gap engineering (Sycamore 2022)",
+   "rate_multiplier": 1,
+   "rate_per_s": 0.1,
+   "tau_s": 0.025,
+   "degraded_time_per_hit_s": 0.07405500000000001,
+   "rounds_degraded_per_hit": 97440.78947368421,
+   "p_hit_in_1_s": 0.09516258196404048,
+   "p_hit_in_1_h": 1.0,
+   "method": "single hits",
+   "share_of_time_degraded": 0.00737814684777971,
+   "time_averaged_per_round": 0.03186547623128586
+  },
+  {
+   "scenario": "no gap engineering (Sycamore 2022)",
+   "rate_multiplier": 10,
+   "rate_per_s": 1.0,
+   "tau_s": 0.025,
+   "degraded_time_per_hit_s": 0.07405500000000001,
+   "rounds_degraded_per_hit": 97440.78947368421,
+   "p_hit_in_1_s": 0.6321205588285577,
+   "p_hit_in_1_h": 1.0,
+   "method": "Monte Carlo (overlapping hits)",
+   "share_of_time_degraded": 0.07053019127390923,
+   "time_averaged_per_round": 0.04322797816851656
+  },
+  {
+   "scenario": "no gap engineering (Sycamore 2022)",
+   "rate_multiplier": 100,
+   "rate_per_s": 10.0,
+   "tau_s": 0.025,
+   "degraded_time_per_hit_s": 0.07405500000000001,
+   "rounds_degraded_per_hit": 97440.78947368421,
+   "p_hit_in_1_s": 0.9999546000702375,
+   "p_hit_in_1_h": 1.0,
+   "method": "Monte Carlo (overlapping hits)",
+   "share_of_time_degraded": 0.5470700876095119,
+   "time_averaged_per_round": 0.1474209665000915
+  },
+  {
+   "scenario": "no gap engineering (Sycamore 2022)",
+   "rate_multiplier": 1000,
+   "rate_per_s": 100.0,
+   "tau_s": 0.025,
+   "degraded_time_per_hit_s": 0.07405500000000001,
+   "rounds_degraded_per_hit": 97440.78947368421,
+   "p_hit_in_1_s": 1.0,
+   "p_hit_in_1_h": 1.0,
+   "method": "Monte Carlo (overlapping hits)",
+   "share_of_time_degraded": 1.0,
+   "time_averaged_per_round": 0.4828449391043727
+  },
+  {
+   "scenario": "gap engineered (Willow 2025)",
+   "rate_multiplier": 1,
+   "rate_per_s": 0.0002777777777777778,
+   "tau_s": 0.0004,
+   "degraded_time_per_hit_s": 0.0011848800000000001,
+   "rounds_degraded_per_hit": 1559.0526315789475,
+   "p_hit_in_1_s": 0.00027773920110285566,
+   "p_hit_in_1_h": 0.6321205588285577,
+   "method": "single hits",
+   "share_of_time_degraded": 3.2913327918659974e-07,
+   "time_averaged_per_round": 0.030563582204650545
+  },
+  {
+   "scenario": "gap engineered (Willow 2025)",
+   "rate_multiplier": 10,
+   "rate_per_s": 0.002777777777777778,
+   "tau_s": 0.0004,
+   "degraded_time_per_hit_s": 0.0011848800000000001,
+   "rounds_degraded_per_hit": 1559.0526315789475,
+   "p_hit_in_1_s": 0.002773923322852201,
+   "p_hit_in_1_h": 0.9999546000702375,
+   "method": "single hits",
+   "share_of_time_degraded": 3.2913279168766962e-06,
+   "time_averaged_per_round": 0.030564102985407012
+  },
+  {
+   "scenario": "gap engineered (Willow 2025)",
+   "rate_multiplier": 100,
+   "rate_per_s": 0.027777777777777776,
+   "tau_s": 0.0004,
+   "degraded_time_per_hit_s": 0.0011848800000000001,
+   "rounds_degraded_per_hit": 1559.0526315789475,
+   "p_hit_in_1_s": 0.027395522883651657,
+   "p_hit_in_1_h": 1.0,
+   "method": "single hits",
+   "share_of_time_degraded": 3.2912791695483e-05,
+   "time_averaged_per_round": 0.030569310792971666
+  },
+  {
+   "scenario": "gap engineered (Willow 2025)",
+   "rate_multiplier": 1000,
+   "rate_per_s": 0.2777777777777778,
+   "tau_s": 0.0004,
+   "degraded_time_per_hit_s": 0.0011848800000000001,
+   "rounds_degraded_per_hit": 1559.0526315789475,
+   "p_hit_in_1_s": 0.24253487160303355,
+   "p_hit_in_1_h": 1.0,
+   "method": "single hits",
+   "share_of_time_degraded": 0.00032907917489977123,
+   "time_averaged_per_round": 0.03062138886861822
+  }
+ ]
+}
