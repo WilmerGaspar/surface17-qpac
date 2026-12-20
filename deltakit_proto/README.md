@@ -1,5 +1,9 @@
 # Per-qubit calibrated noise for Deltakit (prototype)
 
+> **This project now lives in its own repository, installable with pip: [deltakit-calibrated-noise](https://github.com/WilmerGaspar/deltakit-calibrated-noise).** New work continues there. This folder stays as the original version.
+>
+> **Este proyecto ahora tiene su propio repositorio: [deltakit-calibrated-noise](https://github.com/WilmerGaspar/deltakit-calibrated-noise).** El trabajo nuevo sigue allí. Esta carpeta queda como la versión original.
+
 This folder adds one thing that [Deltakit](https://github.com/Deltakit/deltakit) (Riverlane, Apache-2.0) does not have yet:
 a physical noise model whose values come **per qubit and per coupler** from a chip calibration.
 
