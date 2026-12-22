@@ -1,8 +1,8 @@
 # Per-qubit calibrated noise for Deltakit (prototype)
 
-> **This project now lives in its own repository, installable with pip: [deltakit-calibrated-noise](https://github.com/WilmerGaspar/deltakit-calibrated-noise).** New work continues there. This folder stays as the original version.
+> **This project now lives in its own repository, installable with pip: [deltakit-calibrated-noise](https://github.com/WilmerGaspar/deltakit-calibrated-noise).** New work continues there. This folder stays as the original version, with one correction from 22 December 2026 (below).
 >
-> **Este proyecto ahora tiene su propio repositorio: [deltakit-calibrated-noise](https://github.com/WilmerGaspar/deltakit-calibrated-noise).** El trabajo nuevo sigue allí. Esta carpeta queda como la versión original.
+> **Este proyecto ahora tiene su propio repositorio: [deltakit-calibrated-noise](https://github.com/WilmerGaspar/deltakit-calibrated-noise).** El trabajo nuevo sigue allí. Esta carpeta queda como la versión original, con una corrección del 22 de diciembre de 2026 (abajo).
 
 This folder adds one thing that [Deltakit](https://github.com/Deltakit/deltakit) (Riverlane, Apache-2.0) does not have yet:
 a physical noise model whose values come **per qubit and per coupler** from a chip calibration.
@@ -17,7 +17,7 @@ So where you place a code on the chip changes its logical error rate, and a unif
 | File | What it does |
 |---|---|
 | `calibrated_noise.py` | `CalibratedPhysicalNoise`, a `NoiseParameters` subclass. It takes T1, T2, 1-qubit gate error, readout flip per qubit and 2-qubit gate error per coupler. It plugs into Deltakit's `QPU` like any other noise model. It also has an optional "decay during gates" switch, which adds T1/T2 decay for the length of each gate. |
-| `test_calibrated_noise.py` | 5 tests. The main one: with the same values on every qubit and coupler, `CalibratedPhysicalNoise` gives **the same detector error model as Deltakit's `PhysicalNoise`**. So the per-qubit model reduces to the uniform one when the chip is uniform. |
+| `test_calibrated_noise.py` | 7 tests. The main one: with the same values on every qubit and coupler, `CalibratedPhysicalNoise` gives **the same detector error model as Deltakit's `PhysicalNoise`**. So the per-qubit model reduces to the uniform one when the chip is uniform. One test checks that all 17 qubits wait before any is measured. |
 | `export_garnet_calibration.py` | Writes `garnet_calibration.json` from IQM's Garnet example noise model in iqm-client (20 qubits, 30 couplers, plus the 4 Surface-17 placements). |
 | `garnet_calibration.json` | The calibration file. Times are in seconds, as Deltakit uses. **Example values, not a live calibration.** |
 | `garnet_deltakit.py` | The experiments below. It writes `results/deltakit_garnet.json` and `results/deltakit_garnet.png`. |
@@ -34,7 +34,7 @@ The native Surface-17 circuit (H, CZ, reset, measurement) is shared with `../v2`
 
 | Model | Placement 0 | Placement 1 | Placement 2 | Placement 3 |
 |---|---|---|---|---|
-| Deltakit `PhysicalNoise` (chip average) | 2.37 % | 2.37 % | 2.37 % | 2.37 % |
+| Deltakit `PhysicalNoise` (chip average) | 2.33 % | 2.33 % | 2.33 % | 2.33 % |
 | `CalibratedPhysicalNoise` (per qubit) | 2.25 % | 2.49 % | 2.44 % | 2.29 % |
 | `CalibratedPhysicalNoise` + decay during gates | 3.09 % | 3.30 % | 3.31 % | 3.12 % |
 
@@ -46,12 +46,14 @@ The last row matches our earlier `../v2` model within about 0.1 % per round (v2:
 
 | Wait | Real chip | Uniform `PhysicalNoise` | Calibrated | Calibrated + decay during gates |
 |---|---|---|---|---|
-| 0 µs | 2.25 ± 0.33 % | 2.28 % | 2.17 % | 2.73 % |
-| 2 µs | 6.60 ± 0.56 % | 5.27 % | 6.00 % | 6.87 % |
-| 5 µs | 11.30 ± 0.71 % | 10.85 % | 12.77 % | 13.67 % |
-| χ² (3 points) | | 6.1 | 5.6 | 13.7 |
+| 0 µs | 2.25 ± 0.33 % | 2.22 % | 2.17 % | 2.73 % |
+| 2 µs | 6.70 ± 0.56 % | 5.30 % | 6.00 % | 6.91 % |
+| 5 µs | 11.60 ± 0.72 % | 10.84 % | 12.77 % | 13.71 % |
+| χ² (3 points) | | 7.4 | 4.1 | 10.9 |
 
-The real-chip column is the hardware data decoded with each model's own error model (PyMatching). It barely changes between models (6.55 % instead of 6.60 % at 2 µs with the last one).
+The real-chip column is the hardware data decoded with each model's own error model (PyMatching). It barely changes between models (11.65 % instead of 11.60 % at 5 µs with the second one).
+
+> **Correction (22 December 2026).** The first version of this example added the wait *after* the 8 ancillas had been measured, but on the chip all 17 qubits wait and are then measured together. The code, the table and the figure are now corrected, and a test checks it. The logical errors changed little (for example 13.67 % → 13.71 %, and the decoded chip data 11.30 % → 11.60 % at 5 µs). Without a wait, the error model is exactly the same as before; small changes there are sampling noise. `CalibratedPhysicalNoise` itself, `../v2` and `../v3` did not have this error.
 
 **What this shows, honestly:**
 - All three Deltakit-based models follow the rise in error with waiting time. IQM's own simulator (`IQMFakeGarnet`) stays flat at about 2 %, because it does not model the wait.
@@ -96,6 +98,8 @@ Con valores iguales en todos los qubits da exactamente lo mismo que `PhysicalNoi
 Con los valores de ejemplo de IQM Garnet, el modelo uniforme da el mismo error en las 4 posiciones del código en el chip, mientras que el modelo por qubit sí las distingue: la posición 0 es un 10 % mejor que la 1.
 Frente al chip real, los tres modelos siguen la subida del error con la espera. Pero con valores de ejemplo ninguno ajusta los 3 puntos dentro de las barras de error.
 El siguiente paso es cargar la calibración del mismo día del experimento.
+
+**Corrección (22 de diciembre de 2026):** la primera versión medía los 8 qubits auxiliares antes de la espera; en el chip esperan los 17. El código, la tabla y la gráfica ya están corregidos. El error lógico cambió poco.
 
 ## License / Licencia
 

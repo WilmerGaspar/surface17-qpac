@@ -55,17 +55,37 @@ HARDWARE_JOB = "01a271c9-2936-7343-b72e-4907523920a5"
 
 # ------------------------------------------------------------------ circuits
 def noiseless_native_circuit(rounds: int) -> stim.Circuit:
-    """The native gate sequence (no noise), one TICK per layer, coordinates dropped."""
+    """The native gate sequence (no noise), one TICK per layer, coordinates dropped.
+
+    On the chip all 17 qubits are measured together at the end. Deltakit splits the
+    measurement into two layers if there are detectors in between, so the last layer is
+    written as one ``M`` followed by its detectors.
+    """
     c = stim.Circuit()
     for mom in native_moments(rounds):
-        for name, qs in mom:
-            if name == "ANN":
-                if qs.name != "QUBIT_COORDS":
-                    c.append(qs)
-            else:
-                c.append(name, list(qs))
+        if any(name == "M" for name, _ in mom):
+            _append_final_measurement(c, mom)
+        else:
+            for name, qs in mom:
+                if name == "ANN":
+                    if qs.name != "QUBIT_COORDS":
+                        c.append(qs)
+                else:
+                    c.append(name, list(qs))
         c.append("TICK")
     return c
+
+
+def _append_final_measurement(c: stim.Circuit, mom) -> None:
+    measured = [q for name, qs in mom if name in ("MR", "M") for q in qs]
+    c.append("M", measured)
+    done = 0
+    for name, qs in mom:
+        if name in ("MR", "M"):
+            done += len(qs)
+        elif name == "ANN" and qs.name != "QUBIT_COORDS":
+            shift = len(measured) - done  # measurements that now come before this annotation
+            c.append(qs.name, [stim.target_rec(t.value - shift) for t in qs.targets_copy()], qs.gate_args_copy())
 
 
 def placement(i: int) -> dict[int, str]:
@@ -184,9 +204,8 @@ def draw(place_rows, hw_rows, path):
     a.set_xticks(range(4), [f"placement {i}" for i in range(4)])
     a.set_ylabel("logical error per round (%)")
     a.set_title(f"Where Surface-17 sits on Garnet ({place_rows[0]['rounds']} rounds)", loc="left")
-    lo = min(100 * r["per_round"] for r in place_rows)
     hi = max(100 * (r["per_round"] + r["per_round_se"]) for r in place_rows)
-    a.set_ylim(lo * 0.85, hi + 0.45 * (hi - lo * 0.85))  # headroom for the legend
+    a.set_ylim(0, 1.3 * hi)  # bars start at zero; headroom for the legend
     a.legend(frameon=False, fontsize=9, loc="upper left")
 
     waits = sorted({r["wait_us"] for r in hw_rows})

@@ -6,10 +6,10 @@
    "placement": 0,
    "model": "uniform PhysicalNoise (chip average)",
    "rounds": 3,
-   "logical_error": 0.0677725,
-   "se": 0.00039742731487578327,
-   "per_round": 0.023696103306669325,
-   "per_round_se": 0.0001324757716252611
+   "logical_error": 0.0668275,
+   "se": 0.000394846759020984,
+   "per_round": 0.02334923385340898,
+   "per_round_se": 0.000131615586340328
   },
   {
    "placement": 0,
@@ -33,10 +33,10 @@
    "placement": 1,
    "model": "uniform PhysicalNoise (chip average)",
    "rounds": 3,
-   "logical_error": 0.0677725,
-   "se": 0.00039742731487578327,
-   "per_round": 0.023696103306669325,
-   "per_round_se": 0.0001324757716252611
+   "logical_error": 0.0668275,
+   "se": 0.000394846759020984,
+   "per_round": 0.02334923385340898,
+   "per_round_se": 0.000131615586340328
   },
   {
    "placement": 1,
@@ -60,10 +60,10 @@
    "placement": 2,
    "model": "uniform PhysicalNoise (chip average)",
    "rounds": 3,
-   "logical_error": 0.0677725,
-   "se": 0.00039742731487578327,
-   "per_round": 0.023696103306669325,
-   "per_round_se": 0.0001324757716252611
+   "logical_error": 0.0668275,
+   "se": 0.000394846759020984,
+   "per_round": 0.02334923385340898,
+   "per_round_se": 0.000131615586340328
   },
   {
    "placement": 2,
@@ -87,10 +87,10 @@
    "placement": 3,
    "model": "uniform PhysicalNoise (chip average)",
    "rounds": 3,
-   "logical_error": 0.0677725,
-   "se": 0.00039742731487578327,
-   "per_round": 0.023696103306669325,
-   "per_round_se": 0.0001324757716252611
+   "logical_error": 0.0668275,
+   "se": 0.000394846759020984,
+   "per_round": 0.02334923385340898,
+   "per_round_se": 0.000131615586340328
   },
   {
    "placement": 3,
@@ -115,8 +115,8 @@
   {
    "wait_us": 0.0,
    "model": "uniform PhysicalNoise (chip average)",
-   "predicted": 0.022765,
-   "predicted_se": 0.000235832328016114,
+   "predicted": 0.0222325,
+   "predicted_se": 0.00023312129859662115,
    "hardware_decoded_with_model": 0.0225,
    "hardware_se": 0.0033161536454151216,
    "hardware_undecoded": 0.1075,
@@ -145,60 +145,60 @@
   {
    "wait_us": 2.0,
    "model": "uniform PhysicalNoise (chip average)",
-   "predicted": 0.0527125,
-   "predicted_se": 0.0003533195874267021,
-   "hardware_decoded_with_model": 0.066,
-   "hardware_se": 0.005551756478809206,
+   "predicted": 0.05297,
+   "predicted_se": 0.00035413337565103916,
+   "hardware_decoded_with_model": 0.067,
+   "hardware_se": 0.005590661857061291,
    "hardware_undecoded": 0.1895,
    "shots_hardware": 2000
   },
   {
    "wait_us": 2.0,
    "model": "CalibratedPhysicalNoise (per qubit)",
-   "predicted": 0.06001,
-   "predicted_se": 0.00037552895993518264,
-   "hardware_decoded_with_model": 0.066,
-   "hardware_se": 0.005551756478809206,
+   "predicted": 0.059955,
+   "predicted_se": 0.0003753678128682586,
+   "hardware_decoded_with_model": 0.067,
+   "hardware_se": 0.005590661857061291,
    "hardware_undecoded": 0.1895,
    "shots_hardware": 2000
   },
   {
    "wait_us": 2.0,
    "model": "CalibratedPhysicalNoise + decay during gates",
-   "predicted": 0.0687475,
-   "predicted_se": 0.00040006649835917904,
-   "hardware_decoded_with_model": 0.0655,
-   "hardware_se": 0.005532167296819575,
+   "predicted": 0.069135,
+   "predicted_se": 0.000401108937119955,
+   "hardware_decoded_with_model": 0.067,
+   "hardware_se": 0.005590661857061291,
    "hardware_undecoded": 0.1895,
    "shots_hardware": 2000
   },
   {
    "wait_us": 5.0,
    "model": "uniform PhysicalNoise (chip average)",
-   "predicted": 0.1084675,
-   "predicted_se": 0.000491686641682866,
-   "hardware_decoded_with_model": 0.113,
-   "hardware_se": 0.0070792301841372555,
+   "predicted": 0.108365,
+   "predicted_se": 0.0004914825194627984,
+   "hardware_decoded_with_model": 0.116,
+   "hardware_se": 0.0071604469134265636,
    "hardware_undecoded": 0.256,
    "shots_hardware": 2000
   },
   {
    "wait_us": 5.0,
    "model": "CalibratedPhysicalNoise (per qubit)",
-   "predicted": 0.12773,
-   "predicted_se": 0.0005277666319027758,
-   "hardware_decoded_with_model": 0.113,
-   "hardware_se": 0.0070792301841372555,
+   "predicted": 0.1277275,
+   "predicted_se": 0.0005277622233159313,
+   "hardware_decoded_with_model": 0.1165,
+   "hardware_se": 0.007173832657652393,
    "hardware_undecoded": 0.256,
    "shots_hardware": 2000
   },
   {
    "wait_us": 5.0,
    "model": "CalibratedPhysicalNoise + decay during gates",
-   "predicted": 0.136745,
-   "predicted_se": 0.0005432444315752349,
-   "hardware_decoded_with_model": 0.113,
-   "hardware_se": 0.0070792301841372555,
+   "predicted": 0.137065,
+   "predicted_se": 0.000543778874578169,
+   "hardware_decoded_with_model": 0.116,
+   "hardware_se": 0.0071604469134265636,
    "hardware_undecoded": 0.256,
    "shots_hardware": 2000
   }

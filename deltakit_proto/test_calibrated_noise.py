@@ -2,15 +2,17 @@
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 import deltakit_stim
+import stim
 from deltakit.circuit import Circuit, GateLayer, Qubit
 from deltakit.circuit.gates import CZ, H, MRZ, MZ, RZ
 from deltakit.explorer.qpu import QPU, NativeGateSetAndTimes, PhysicalNoise
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from calibrated_noise import CalibratedPhysicalNoise  # noqa: E402
-from garnet_deltakit import noiseless_native_circuit  # noqa: E402
+from garnet_deltakit import noiseless_native_circuit, noisy_stim  # noqa: E402
 
 GATES = NativeGateSetAndTimes(
     one_qubit_gates={H: 20e-9},
@@ -94,3 +96,30 @@ def test_decay_during_gates_adds_channels():
     decay = total_error_mass(CalibratedPhysicalNoise(**kw, decay_during_gates=True,
                                                      gate_times={H: 20e-9, CZ: 40e-9}))
     assert decay > plain * 1.01
+
+
+@pytest.mark.parametrize("rounds", [1, 2, 3])
+def test_native_circuit_keeps_the_detectors_of_the_code(rounds):
+    ref = stim.Circuit.generated("surface_code:rotated_memory_z", distance=3, rounds=rounds)
+    bits = np.random.default_rng(1).random((200, ref.num_measurements)) < 0.5
+    a, b = (c.compile_m2d_converter().convert(measurements=bits, separate_observables=True)
+            for c in (ref, noiseless_native_circuit(rounds)))
+    assert (a[0] == b[0]).all() and (a[1] == b[1]).all()
+
+
+def test_all_17_qubits_wait_before_any_is_measured():
+    """Before 22 Dec 2026 the example measured the 8 ancillas first and only then added the wait."""
+    ids = [q.unique_identifier for q in _circuit().qubits]
+    pairs = {frozenset((a.unique_identifier, b.unique_identifier))
+             for layer in _circuit().layers if hasattr(layer, "gates")
+             for g in layer.gates if len(g.qubits) == 2 for a, b in [g.qubits]}
+    model = CalibratedPhysicalNoise(
+        t1=dict.fromkeys(ids, 30e-6), t2=dict.fromkeys(ids, 10e-6), p_1_qubit_gate_error=dict.fromkeys(ids, 0.0),
+        p_2_qubit_gate_error=dict.fromkeys(pairs, 0.0), p_readout_flip=dict.fromkeys(ids, 0.0))
+    assert len(ids) == 17
+    waited = set()
+    for ins in noisy_stim(model, 1, final_wait=5e-6).flattened():
+        if ins.name == "PAULI_CHANNEL_1" and ins.gate_args_copy()[0] > 0.03:  # (1 - e^{-5/30}) / 4 = 0.038
+            waited |= {t.value for t in ins.targets_copy()}
+        if ins.name in ("M", "MR"):
+            assert waited == set(ids)
