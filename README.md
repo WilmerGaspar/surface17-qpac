@@ -2,9 +2,9 @@
 
 **How good must the qubits be for error correction to pay off? A simulation sized for Q-PAC.**
 
-> **New in v2 ([`v2/`](v2/)): a time-aware model of a real chip.** Surface-17 is placed on the coupling map of IQM Garnet (20 qubits), where it fits natively. Every layer now has a duration and idle qubits decay with their own T1 and T2. With IQM's published Garnet model, the logical error is 2.88 % per round against 2.29 % for the best bare qubit: **1.26x from break-even**, crossing at about 1.34x better hardware. Idle decay causes about two thirds of the logical errors. The folder also checks Pontryagin's minimum-time principle on a qubit.
+> **New in v2 ([`v2/`](v2/)): a time-aware model of a real chip.** Surface-17 is placed on the coupling map of IQM Garnet (20 qubits), where it fits natively. Every layer now has a duration and idle qubits decay with their own T1 and T2. With IQM's published Garnet model, the logical error is about 2.9 % per round against 2.3 % for the best bare qubit: **about 1.3x from break-even**, crossing between 1.34x and 1.38x better hardware (short and long run). Idle decay causes about two thirds of the logical errors. The folder also checks Pontryagin's minimum-time principle on a qubit.
 >
-> **Tested on the real IQM Garnet (13 Dec 2026):** one Surface-17 round with 0, 2 and 5 us of extra waiting. The model predicts logical errors of 2.6 / 6.7 / 13.6 %; the chip gave **2.2 / 6.7 / 11.6 %** (2000 shots each). See [`v2/README.md`](v2/README.md).
+> **Tested on the real IQM Garnet (13 Dec 2026):** one Surface-17 round with 0, 2 and 5 us of extra waiting. The model predicts logical errors of 2.6 / 6.7 / 13.6 %; the chip gave **2.2 ± 0.3 / 6.7 ± 0.6 / 11.6 ± 0.7 %** (2000 shots each). The model does not reproduce the detection rate: at 5 us it predicts 20 % and the chip gave 13 %. See [`v2/README.md`](v2/README.md).
 >
 > Hardware results on IQM Garnet in this repository were created using IQM Resonance.
 >
@@ -40,7 +40,7 @@ Here p is the physical error rate per gate, reset and measurement. Breaking even
 
 ![Decoder comparison](results/decoder_comparison.png)
 
-All numbers are in [`results/results.csv`](results/results.csv). Each point has at least 400 logical errors, and the shaded bands show ±1 standard error.
+All numbers are in [`results/results.csv`](results/results.csv). Each point has at least 400 logical errors, except distance 5 at p = 0.1 %, which has 379. The shaded bands show ±1 standard error.
 
 ## What this simulation does not model
 
