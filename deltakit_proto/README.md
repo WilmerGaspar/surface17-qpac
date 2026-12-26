@@ -34,24 +34,24 @@ The native Surface-17 circuit (H, CZ, reset, measurement) is shared with `../v2`
 
 | Model | Placement 0 | Placement 1 | Placement 2 | Placement 3 |
 |---|---|---|---|---|
-| Deltakit `PhysicalNoise` (chip average) | 2.33 % | 2.33 % | 2.33 % | 2.33 % |
-| `CalibratedPhysicalNoise` (per qubit) | 2.25 % | 2.49 % | 2.44 % | 2.29 % |
-| `CalibratedPhysicalNoise` + decay during gates | 3.09 % | 3.30 % | 3.31 % | 3.12 % |
+| Deltakit `PhysicalNoise` (chip average) | 2.20 % | 2.20 % | 2.20 % | 2.20 % |
+| `CalibratedPhysicalNoise` (per qubit) | 2.13 % | 2.32 % | 2.33 % | 2.17 % |
+| `CalibratedPhysicalNoise` + decay during gates | 2.93 % | 3.15 % | 3.15 % | 2.98 % |
 
 The uniform model gives the same number for all 4 placements.
-The per-qubit model ranks them: placement 0 is about 10 % better than placement 1.
-The last row matches our earlier `../v2` model within about 0.1 % per round (v2: 2.99 / 3.35 / 3.34 / 3.09 %).
+The per-qubit model ranks them: placement 0 is about 8 % better than placement 1.
+The last row matches our earlier `../v2` model within about 0.1 % per round (v2: 2.88 / 3.09 / 3.18 / 2.91 %).
 
 **2. Against the real chip.** Job `01a271c9-2936-7343-b72e-4907523920a5` ran one round of Surface-17 on IQM Garnet, with 0, 2 or 5 µs of extra wait before the final measurement.
 
 | Wait | Real chip | Uniform `PhysicalNoise` | Calibrated | Calibrated + decay during gates |
 |---|---|---|---|---|
-| 0 µs | 2.25 ± 0.33 % | 2.22 % | 2.17 % | 2.73 % |
-| 2 µs | 6.70 ± 0.56 % | 5.30 % | 6.00 % | 6.91 % |
-| 5 µs | 11.60 ± 0.72 % | 10.84 % | 12.77 % | 13.71 % |
-| χ² (3 points) | | 7.4 | 4.1 | 10.9 |
+| 0 µs | 2.25 ± 0.33 % | 2.11 % | 2.01 % | 2.68 % |
+| 2 µs | 6.70 ± 0.56 % | 5.18 % | 5.89 % | 6.66 % |
+| 5 µs | 11.60 ± 0.72 % | 10.70 % | 12.68 % | 13.57 % |
+| χ² (3 points) | | 9.1 | 4.8 | 9.2 |
 
-The real-chip column is the hardware data decoded with each model's own error model (PyMatching). It barely changes between models (11.65 % instead of 11.60 % at 5 µs with the second one).
+The real-chip column is the hardware data decoded with each model's own error model (PyMatching). Here it is the same for the three models.
 
 > **Correction (22 December 2026).** The first version of this example added the wait *after* the 8 ancillas had been measured, but on the chip all 17 qubits wait and are then measured together. The code, the table and the figure are now corrected, and a test checks it. The logical errors changed little (for example 13.67 % → 13.71 %, and the decoded chip data 11.30 % → 11.60 % at 5 µs). Without a wait, the error model is exactly the same as before; small changes there are sampling noise. `CalibratedPhysicalNoise` itself, `../v2` and `../v3` did not have this error.
 
@@ -95,7 +95,7 @@ noisy = QPU(circuit.qubits, native_gates, noise).add_noise_to_circuit(circuit)
 Deltakit (de Riverlane) ya tiene un modelo de ruido físico (`PhysicalNoise`), pero usa **un solo valor para todo el chip**.
 Aquí agregamos `CalibratedPhysicalNoise`: los valores vienen **por qubit y por acoplador**, desde un archivo de calibración.
 Con valores iguales en todos los qubits da exactamente lo mismo que `PhysicalNoise` (lo prueban los tests).
-Con los valores de ejemplo de IQM Garnet, el modelo uniforme da el mismo error en las 4 posiciones del código en el chip, mientras que el modelo por qubit sí las distingue: la posición 0 es un 10 % mejor que la 1.
+Con los valores de ejemplo de IQM Garnet, el modelo uniforme da el mismo error en las 4 posiciones del código en el chip, mientras que el modelo por qubit sí las distingue: la posición 0 es un 8 % mejor que la 1.
 Frente al chip real, los tres modelos siguen la subida del error con la espera. Pero con valores de ejemplo ninguno ajusta los 3 puntos dentro de las barras de error.
 El siguiente paso es cargar la calibración del mismo día del experimento.
 

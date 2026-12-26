@@ -55,6 +55,10 @@ def garnet_params():
     ro = {}
     for q, e0, e1 in re.findall(r'"(QB\d+)": \{"0": ([0-9.]+), "1": ([0-9.]+)\}', src):
         ro[q] = (float(e0) + float(e1)) / 2
+    # IQM gives Qiskit's depolarizing parameter L (with probability L the state becomes fully mixed).
+    # Stim's DEPOLARIZE1/2 want the probability of an X, Y, Z error: 3/4 L for one qubit, 15/16 L for two.
+    p1 = {q: 3 / 4 * v for q, v in p1.items()}
+    p2 = {pair: 15 / 16 * v for pair, v in p2.items()}
     return dict(t1=t1, t2=t2, p1=p1, p2=p2, ro=ro)
 
 

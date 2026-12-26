@@ -26,8 +26,8 @@
    "logical_error": 0.0225,
    "logical_error_se": 0.0033161536454151216,
    "logical_error_undecoded": 0.1075,
-   "model_detection_rate_mean": 0.098329375,
-   "model_logical_error": 0.0267
+   "model_detection_rate_mean": 0.09637749999999999,
+   "model_logical_error": 0.02569
   },
   {
    "delay_ns": 2000.0,
@@ -46,8 +46,8 @@
    "logical_error": 0.067,
    "logical_error_se": 0.005590661857061291,
    "logical_error_undecoded": 0.1895,
-   "model_detection_rate_mean": 0.146521875,
-   "model_logical_error": 0.06877
+   "model_detection_rate_mean": 0.144721875,
+   "model_logical_error": 0.06739
   },
   {
    "delay_ns": 5000.0,
@@ -66,8 +66,8 @@
    "logical_error": 0.116,
    "logical_error_se": 0.0071604469134265636,
    "logical_error_undecoded": 0.256,
-   "model_detection_rate_mean": 0.20166499999999998,
-   "model_logical_error": 0.137165
+   "model_detection_rate_mean": 0.200574375,
+   "model_logical_error": 0.13587
   }
  ]
 }

@@ -31,13 +31,13 @@ This builds on [`../v2`](../v2) (time-aware model of Garnet) and [`../deltakit_p
 
 ![Radiation bursts on Surface-17](results/radiation_bursts.png)
 
-**1. How strong a burst hurts.** Without bursts, Surface-17 on Garnet has 3.06 % logical error per round. It doubles when the quasiparticles limit T1 to about **19 µs**. That is only about half of the typical T1 of the qubits used (38.6 µs on average). At T1 ≈ 1 µs, the size of the largest hits measured by Google, the logical qubit is lost (close to 50 %).
+**1. How strong a burst hurts.** Without bursts, Surface-17 on Garnet has 2.94 % logical error per round. It doubles when the quasiparticles limit T1 to about **20 µs**. That is only about half of the typical T1 of the qubits used (38.6 µs on average). At T1 ≈ 1 µs, the size of the largest hits measured by Google, the logical qubit is lost (close to 50 %).
 
 **2. One large hit** (peak T1 = 1 µs):
 
 | Chip type | Degraded per hit | Rounds degraded per hit |
 |---|---|---|
-| No gap engineering (τ = 25 ms) | 74 ms | about 97,000 |
+| No gap engineering (τ = 25 ms) | 74 ms | about 98,000 |
 | Gap engineered (τ = 0.4 ms, peak size assumed) | 1.2 ms | about 1,600 |
 
 **3. Share of time the logical qubit is degraded:**
@@ -90,7 +90,7 @@ It takes about 20 seconds. `--quick` uses 20,000 shots instead of 200,000. Resul
 **Pregunta:** un impacto de radiación (rayo cósmico o radiactividad) puede dejar inservible un chip superconductor durante milisegundos. ¿Qué le pasa a Surface-17 en IQM Garnet, cuánto ayudan los materiales y qué pasa con 10, 100 o 1000 veces más radiación, como podría ocurrir en el espacio?
 
 - **Datos reales (de Google):** sin "ingeniería del gap", un impacto cada 10 segundos que dura de 25 a 30 ms. Con ingeniería del gap (un cambio de materiales en la unión Josephson), una ráfaga por hora que dura unos 0,4 ms.
-- **Resultado 1:** el error lógico de Surface-17 se duplica cuando la radiación limita el T1 a unos 19 µs, la mitad del T1 típico de esos qubits. Con los impactos más fuertes (T1 de 1 µs), el qubit lógico se pierde.
+- **Resultado 1:** el error lógico de Surface-17 se duplica cuando la radiación limita el T1 a unos 20 µs, la mitad del T1 típico de esos qubits. Con los impactos más fuertes (T1 de 1 µs), el qubit lógico se pierde.
 - **Resultado 2:** en tierra, sin ingeniería del gap, el qubit lógico está degradado el 0,74 % del tiempo. Con ingeniería del gap, el 0,000033 %: unas 20.000 veces menos.
 - **Resultado 3 (escenarios, no medidos):** con 100 veces más impactos, el chip sin ingeniería del gap estaría degradado el 55 % del tiempo. Con ingeniería del gap, incluso con 1000 veces más, menos del 0,1 %.
 - **Conclusión:** para llevar computación cuántica al espacio, **la ciencia de materiales es la clave**.

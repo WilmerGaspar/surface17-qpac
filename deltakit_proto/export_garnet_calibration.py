@@ -22,7 +22,8 @@ backend = IQMFakeGarnet()
 out = {
     "source": f"IQM Garnet example noise model, iqm-client {version('iqm-client')} (IQMFakeGarnet); "
               "not a live calibration",
-    "units": "seconds for times, probabilities for errors",
+    "units": "seconds for times, probabilities for errors (gate errors: probability of a Pauli error, "
+             "3/4 and 15/16 of the depolarizing parameters in IQM's model)",
     "qubits": sorted(hw["t1"], key=lambda q: int(q[2:])),
     "couplers": sorted({tuple(sorted((backend.index_to_qubit_name(a), backend.index_to_qubit_name(b)),
                                      key=lambda q: int(q[2:])))

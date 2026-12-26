@@ -128,7 +128,7 @@ ax.text(fs[-1] * 1.06, be_phys[-1] * 100, "best single\nGarnet qubit", va="cente
 ax.text(fs[-1] * 1.06, be_log[-1] * 100, "Surface-17\nlogical qubit", va="center", fontsize=9, color=INK)
 ax.axvline(f_cross, color=MUTED, lw=1, ls=(0, (3, 3)))
 ax.text(f_cross * 1.04, 2.6, f"break-even at about {f_cross:.2f}x", fontsize=9, color=INK)
-ax.annotate(f"today's model:\nlogical {be_log[0] * 100:.2f}% vs\nphysical {be_phys[0] * 100:.2f}%",
+ax.annotate(f"today's model:\nlogical {be_log[0] * 100:.2f}%\nphysical {be_phys[0] * 100:.2f}%",
             xy=(1, be_log[0] * 100), xytext=(0.95, 0.075), fontsize=9, color=INK,
             arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.8))
 ax.set_xlim(0.92, fs[-1] * 1.6)

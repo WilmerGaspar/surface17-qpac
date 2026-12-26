@@ -2,9 +2,9 @@
 
 **How good must the qubits be for error correction to pay off? A simulation sized for Q-PAC.**
 
-> **New in v2 ([`v2/`](v2/)): a time-aware model of a real chip.** Surface-17 is placed on the coupling map of IQM Garnet (20 qubits), where it fits natively. Every layer now has a duration and idle qubits decay with their own T1 and T2. With IQM's published Garnet model, the logical error is 2.99 % per round against 2.29 % for the best bare qubit: **1.31x from break-even**, crossing at about 1.43x better hardware. Idle decay causes about two thirds of the logical errors. The folder also checks Pontryagin's minimum-time principle on a qubit.
+> **New in v2 ([`v2/`](v2/)): a time-aware model of a real chip.** Surface-17 is placed on the coupling map of IQM Garnet (20 qubits), where it fits natively. Every layer now has a duration and idle qubits decay with their own T1 and T2. With IQM's published Garnet model, the logical error is 2.88 % per round against 2.29 % for the best bare qubit: **1.26x from break-even**, crossing at about 1.34x better hardware. Idle decay causes about two thirds of the logical errors. The folder also checks Pontryagin's minimum-time principle on a qubit.
 >
-> **Tested on the real IQM Garnet (13 Dec 2026):** one Surface-17 round with 0, 2 and 5 us of extra waiting. The model predicted logical errors of 2.7 / 6.9 / 13.7 %; the chip gave **2.2 / 6.7 / 11.6 %** (2000 shots each). See [`v2/README.md`](v2/README.md).
+> **Tested on the real IQM Garnet (13 Dec 2026):** one Surface-17 round with 0, 2 and 5 us of extra waiting. The model predicts logical errors of 2.6 / 6.7 / 13.6 %; the chip gave **2.2 / 6.7 / 11.6 %** (2000 shots each). See [`v2/README.md`](v2/README.md).
 >
 > Hardware results on IQM Garnet in this repository were created using IQM Resonance.
 >
