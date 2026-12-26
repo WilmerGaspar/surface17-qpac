@@ -81,15 +81,17 @@ that the model is right in detail.
   same factor, from 1.25 to 3: about 1.25 matches the logical error at 5 us (11.1 %) but still gives 18.1 % detections, and
   2.5 matches the detections (13.6 %) but gives only 6.1 % logical error.
 - *One-way decay explains most of the extra growth.* The model uses Pauli noise, which flips a waiting qubit in both
-  directions. A real qubit mostly falls from 1 to 0. In a separate check, not yet part of this code, we let the
-  qubits only fall during the wait. From 0 to 5 us the detection rate then grows by about 5.9 points, against 5.2 +/- 0.4 on
-  the chip and 10.4 in the model of the table. The logical error stays at 13.6 %.
+  directions. A real qubit mostly falls from 1 to 0. `real_decay.py` lets the qubits only fall during the final
+  wait (figure below). From 0 to 5 us the detection rate then grows by about 5.9 points, against 5.2 +/- 0.4 on
+  the chip and 10.4 in the model of the table. The logical error does not improve (13.7 % at 5 us). We added this
+  after seeing the data of this job, so it is an explanation, not a prediction. The table keeps the original model.
 - *What is left.* A gap of about 1.5 points is there even without waiting, and the logical error at 5 us is still too
   high. We do not know the cause. The parameters are example values, not the calibration of that day.
 
 The errors are 1 standard error from 2000 shots of a single job. They do not include changes of the chip between days.
 
 ![Real Garnet vs model](results/garnet_real.png)
+![One-way decay](results/real_decay.png)
 
 Raw numbers: `results/garnet_real.json` (IQM job `01a271c9-2936-7343-b72e-4907523920a5`).
 IQM's own export of the job, downloaded from the Resonance dashboard, is in
@@ -97,6 +99,8 @@ IQM's own export of the job, downloaded from the Resonance dashboard, is in
 chip values in the table from it.
 
 ```bash
+python real_decay.py                  # uses the saved job, no token needed
+python -m pytest test_real_decay.py   # needs: pip install pytest
 python garnet_experiment.py --fake
 python garnet_experiment.py --real    # needs IQM_TOKEN
 ```
